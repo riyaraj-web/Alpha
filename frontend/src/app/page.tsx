@@ -303,7 +303,19 @@ export default function DashboardPage() {
                         stroke="#2563eb"
                         strokeWidth={2}
                         dot={{ r: 4, cursor: 'pointer' }}
-                        activeDot={{ r: 6, onClick: (_e: unknown, payload: { month: string }) => handleMonthClick(payload.month) }}
+                        activeDot={(props: any) => {
+                          const { cx, cy, fill, payload } = props;
+                          return (
+                            <circle
+                              cx={cx}
+                              cy={cy}
+                              r={6}
+                              fill={fill ?? '#2563eb'}
+                              style={{ cursor: 'pointer' }}
+                              onClick={() => handleMonthClick(payload.month)}
+                            />
+                          );
+                        }}
                       />
                     </LineChart>
                   </ResponsiveContainer>
