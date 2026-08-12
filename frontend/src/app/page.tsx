@@ -303,7 +303,7 @@ export default function DashboardPage() {
                         stroke="#2563eb"
                         strokeWidth={2}
                         dot={{ r: 4, cursor: 'pointer' }}
-                        activeDot={{ r: 6, onClick: (e, payload) => handleMonthClick(payload.month) }}
+                        activeDot={{ r: 6, onClick: (_e: unknown, payload: { month: string }) => handleMonthClick(payload.month) }}
                       />
                     </LineChart>
                   </ResponsiveContainer>
