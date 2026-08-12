@@ -173,41 +173,7 @@ cd frontend
 npm run dev
 ```
 
-Then open http://localhost:3000 in your browser.
 
-## Live URLs
-
-**Status:** Ready for deployment
-
-- **Frontend:** [To be deployed - Vercel/Netlify]
-- **Backend:** [To be deployed - Render/Railway/Fly.io]
-- **Database:** [To be deployed - Neon/Supabase/Railway]
-
-**Demo Video:** [If time runs short, video link will be added here]
-
-### Deployment Guide
-
-#### Frontend (Vercel - Recommended)
-1. Push code to GitHub
-2. Import project to Vercel
-3. Set environment variable: `NEXT_PUBLIC_API_URL=<your-backend-url>`
-4. Deploy
-
-#### Backend (Render/Railway)
-1. Create new Web Service
-2. Connect GitHub repository
-3. Set build command: `pip install -r requirements.txt`
-4. Set start command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
-5. Add environment variables: `DATABASE_URL`, `CORS_ORIGINS`
-6. Deploy
-
-#### Database (Neon - Serverless PostgreSQL)
-1. Create new project at neon.tech
-2. Copy connection string
-3. Update `DATABASE_URL` in backend environment
-4. Run seed script from local: `python seed.py` (with remote DB URL)
-
-## Known Issues / Not Done
 
 **What's Complete:**
 - ✅ Core dashboard with transactions table
