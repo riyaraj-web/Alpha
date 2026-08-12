@@ -14,10 +14,16 @@ from schemas import (
     CategoryAnalytics, MonthlyAnalytics
 )
 
-# Create tables
-Base.metadata.create_all(bind=engine)
-
 app = FastAPI(title="CoinPay API", version="1.0.0")
+
+# Create tables on startup (only in development)
+# In production, tables should already exist
+@app.on_event("startup")
+async def startup_event():
+    try:
+        Base.metadata.create_all(bind=engine)
+    except Exception as e:
+        print(f"Warning: Could not create tables: {e}")
 
 # CORS
 origins = os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
